@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every Fibonacci number $N$",
+      "id": "fibonacci-values",
+      "lean_fragment": "∀ N : ℕ, (∃ k : ℕ, Nat.fib k = N) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist positive integers $a,b,c$ with $a^2+b^2=c^2$ and $a+b+c=N$",
+      "id": "positive-triangle-perimeter",
+      "lean_fragment": "∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a ^ 2 + b ^ 2 = c ^ 2 ∧ a + b + c = N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if and only if $N=F_{6n}$ for some integer $n\\ge 2$?",
+      "id": "equivalence-and-index-bound",
+      "lean_fragment": "(a134492IsPythPerimeter N ↔ ∃ n : ℕ, 2 ≤ n ∧ Nat.fib (6 * n) = N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Fibonacci sequence has $F_0=0$, $F_1=1$ and $F_{k+2}=F_{k+1}+F_k$ for integers $k\\ge 0$.",
+      "id": "fibonacci-normalization",
+      "lean_fragment": "import Mathlib.Data.Nat.Fib.Basic",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Pythagorean triple $(a,b,c)$ may be primitive or nonprimitive.",
+      "id": "primitive-and-nonprimitive",
+      "lean_fragment": "def a134492IsPythPerimeter (N : ℕ) : Prop :=\n  ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a ^ 2 + b ^ 2 = c ^ 2 ∧ a + b + c = N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-93b32a46a7a6992dc636f0cac19c68783af4069f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the full equivalence for Fibonacci values and allows every positive integer Pythagorean triple. The fixed TrureTuring theorem refutes that equivalence with the perimeter at index forty-five.",
+      "credit": "Felix Huber proposed the conjecture in the comments of OEIS A134492 on 3 November 2023. Artur Jasinski is credited for the OEIS sequence entry. TrureTuring supplies the separate formal refutation.",
+      "motivation": "Huber proposed a criterion by Fibonacci index for deciding which Fibonacci values occur as perimeters of positive integer right triangles.",
+      "statement": "Is it true that for every Fibonacci number $N$, there exist positive integers $a,b,c$ with $a^2+b^2=c^2$ and $a+b+c=N$ if and only if $N=F_{6n}$ for some integer $n\\ge 2$?",
+      "title": "Huber’s conjecture on Fibonacci numbers that are Pythagorean perimeters (OEIS A134492)"
+    },
+    "zh": {
+      "contribution": "冻结目标对所有斐波那契数形式化双向等价，并允许原始和非原始勾股三元组。TrureTuring 的固定定理以第 45 项为周长反例，否证完整等价。",
+      "credit": "Felix Huber 于 2023 年 11 月 3 日在 OEIS A134492 的评论中提出猜想。Artur Jasinski 是该数列条目的作者，形式化否证来自 TrureTuring。",
+      "motivation": "Huber 提出一项按斐波那契下标筛选周长的猜想，旨在刻画哪些斐波那契数是正整数边直角三角形的周长。",
+      "statement": "是否对每个斐波那契数 $N$，存在满足 $a^2+b^2=c^2$ 且 $a+b+c=N$ 的正整数 $a,b,c$，当且仅当存在整数 $n\\ge 2$ 使得 $N=F_{6n}$？",
+      "title": "Huber 的斐波那契数与勾股三角形周长猜想（OEIS A134492）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133532-EC31-huber-fibonacci-pythagorean-perimeters",
+  "review_scope": {
+    "boundary_cases": "The guard includes Fibonacci values zero and one. Zero sides are excluded. The A134492 tail excludes n = 0 and n = 1 and begins at the Fibonacci index twelve.",
+    "correspondence": {
+      "conclusion": "A Fibonacci value N is the perimeter of an integer right triangle if and only if N is Fibonacci at index 6n for some natural n at least two.",
+      "correspondence": "The existential k guard identifies the domain, the existential sides define the left side, and the existential n with its bound and value equality defines the right side under the Lean biconditional.",
+      "definitions": "The Fibonacci values use the standard zero-based sequence. The perimeter predicate uses three positive natural sides, the Pythagorean equation and the equation saying their sum is N.",
+      "hypotheses": "N ranges over Fibonacci values. The witness n must be at least two and the triple may have any common divisor. The reported check up to F(80) is historical context.",
+      "reviewer": "site-review-T2k9QPWYsINmp2xDJ6qoR73dV0aLKLFOF_tBGE351r4",
+      "scope": "The review covers Huber’s entire unrestricted equivalence as posed in that one comment. It preserves the original conjecture as the target and credits the later fixed TrureTuring refutation separately.",
+      "source_statement": "The OEIS A134492 heading sets a(n) to Fibonacci at index 6n. Huber’s 3 November 2023 comment asserts exact equality between the tail with n at least two and the Fibonacci values that are sums of Pythagorean triples."
+    },
+    "dependencies": "The frozen target imports Mathlib.Data.Nat.Fib.Basic and uses its natural-number Fibonacci sequence with elementary arithmetic. The later solution cites a separate fixed TrureTuring theorem.",
+    "domains": "N and Fibonacci indices range over the naturals. All three sides are strictly positive naturals. The natural witness n represents exactly the integers at least two.",
+    "nonvacuity": "The OEIS list gives the term 144 at n = 2. The cited disproof supplies a Fibonacci perimeter at index forty-five, so the Fibonacci guard and the perimeter predicate have concrete instances.",
+    "preparer": "site-publication-93b32a46a7a6992dc636f0cac19c68783af4069f",
+    "reviewer": "site-review-T2k9QPWYsINmp2xDJ6qoR73dV0aLKLFOF_tBGE351r4",
+    "source_sha256": "cec9de703e5d8dbef8381d4560c511facadf34e97531317551b1d4539dbbc999",
+    "target_digest": "a9e43ea8593d4907a518e0b058d3b3e5f9b8848fd637eafa0907c2dbff758be5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Felix Huber"
+    ],
+    "locator": "OEIS A134492, COMMENTS, Felix Huber’s 3 November 2023 conjecture beginning “Conjecture: For n >= 2”. The sequence definition is in the entry heading.",
+    "path": "README.md",
+    "prior_credit": "Felix Huber proposed the equivalence in OEIS A134492. TrureTuring’s fixed Lean theorem D5.S3.Arith.FibonacciPythagoreanPerimeterRefutation.result refutes it using the Fibonacci number at index 45 as a Pythagorean perimeter outside the proposed sequence.",
+    "revision": "93b32a46a7a6992dc636f0cac19c68783af4069f",
+    "sha256": "cec9de703e5d8dbef8381d4560c511facadf34e97531317551b1d4539dbbc999"
+  },
+  "source_digest": "cec9de703e5d8dbef8381d4560c511facadf34e97531317551b1d4539dbbc999",
+  "sources": {
+    "README.md": {
+      "sha256": "cec9de703e5d8dbef8381d4560c511facadf34e97531317551b1d4539dbbc999"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Fib.Basic\n\ndef a134492IsPythPerimeter (N : ℕ) : Prop :=\n  ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ a ^ 2 + b ^ 2 = c ^ 2 ∧ a + b + c = N\n\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, (∃ k : ℕ, Nat.fib k = N) →\n    (a134492IsPythPerimeter N ↔ ∃ n : ℕ, 2 ≤ n ∧ Nat.fib (6 * n) = N)\n",
+    "state": "preparing",
+    "target_digest": "a9e43ea8593d4907a518e0b058d3b3e5f9b8848fd637eafa0907c2dbff758be5"
+  },
+  "target_id": "proposition"
+}

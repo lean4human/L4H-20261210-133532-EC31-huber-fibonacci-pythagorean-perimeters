@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Indices zero and one are admitted by the guard, as are both indices yielding the value one. Each occurrence of one instantiates the same value N.",
+      "clause": "fibonacci-values",
+      "conclusion": "For each N satisfying the index witness, the target requires the same perimeter and sequence-membership equivalence.",
+      "definitions": "The equation Nat.fib k = N identifies the image of the Fibonacci sequence as the domain of the equivalence.",
+      "dependencies": "The frozen import supplies Nat.fib. Natural numbers, equality, existential quantification and implication suffice for the guard.",
+      "hypotheses": "The hypothesis requires a Fibonacci index for N and imposes neither an index cutoff nor a positivity requirement on N.",
+      "nonvacuity": "The source sequence list includes 144 at Fibonacci index twelve, which supplies an instance of the guarded quantifier.",
+      "quantifiers": "A universal natural-number variable N is guarded by an existential natural index k. The guard expresses the source quantifier over Fibonacci values.",
+      "scope_and_credit": "Huber quantifies over Fibonacci numbers in the OEIS comment. The archive reproduces the same value-based guard in its explicit formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each zero-length witness is excluded by its own strict inequality. The two legs can be interchanged because both equations are symmetric in them.",
+      "clause": "positive-triangle-perimeter",
+      "conclusion": "The existential predicate is the left-hand side of the equivalence and therefore captures exactly occurrence as an integer right-triangle perimeter.",
+      "definitions": "Natural witnesses with strict positivity represent positive integer side lengths. The squared equation makes c the hypotenuse and the sum gives the perimeter.",
+      "dependencies": "This predicate uses natural-number positivity, squaring and addition. It requires no separate geometric model or parametrization theorem.",
+      "hypotheses": "Each side must be positive and the same three sides must satisfy the squared equation together with the perimeter equation.",
+      "nonvacuity": "The fixed TrureTuring declaration supplies the three positive sides for the Fibonacci value at index forty-five.",
+      "quantifiers": "The three side lengths are existential witnesses under the perimeter predicate for the current value of N.",
+      "scope_and_credit": "Huber refers to the sum of three numbers of a Pythagorean triple. The frozen README and Lean predicate state this usual definition explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tail starts at n = 2, corresponding to the index twelve. Indices n = 0 and n = 1 are outside the tail.",
+      "clause": "equivalence-and-index-bound",
+      "conclusion": "The biconditional preserves both implications asserted by the source word exactly. The right side asserts membership by value in the stated tail.",
+      "definitions": "The A134492 term a(n) is Nat.fib (6 * n). Swapping the two sides of the value equality leaves its mathematical condition unchanged.",
+      "dependencies": "The expression uses the natural order and multiplication together with Nat.fib and the perimeter predicate defined in the same frozen file.",
+      "hypotheses": "The lower bound constrains the witness n only. The Fibonacci-value guard on N scopes over both implications.",
+      "nonvacuity": "The admissible witness n = 2 supplies the value 144 on the right-hand side, as seen from the third term in the OEIS list.",
+      "quantifiers": "For each guarded N the right-hand side asks for some natural index n subject to the lower bound, equivalent to some integer n at least two.",
+      "scope_and_credit": "The cutoff at F(80) belongs to Huber’s reported check. The conjecture applies to all Fibonacci values. TrureTuring supplies the later full refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The given initial values fix the indexing at zero and the first application at k = 0 gives the value one at index two.",
+      "clause": "fibonacci-normalization",
+      "conclusion": "Both the guard Nat.fib k = N and the tail Nat.fib (6 * n) = N refer to the single sequence fixed by this normalization.",
+      "definitions": "Mathlib Nat.fib is the zero-based Fibonacci sequence with starting values zero and one and the stated two-term recurrence.",
+      "dependencies": "The matching Lean fragment imports the module defining Nat.fib. The two occurrences in the target use that imported definition directly.",
+      "hypotheses": "The recurrence uses natural indices, so k plus one and k plus two both remain in the sequence domain.",
+      "nonvacuity": "The two initial values and forward recurrence determine a unique sequence on the naturals, including the source-listed values of the six-step subsequence.",
+      "quantifiers": "The manuscript recurrence is for all nonnegative integer indices k, which are the natural indices of the imported sequence.",
+      "scope_and_credit": "The OEIS heading supplies the index rule in Fibonacci notation. The manuscript makes its standard normalization explicit using the Mathlib definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Triples with common divisor one and triples with larger common divisor are both eligible. Zero sides remain excluded in either case.",
+      "clause": "primitive-and-nonprimitive",
+      "conclusion": "Any triple satisfying the positivity, Pythagorean and perimeter conditions can witness the same left-hand side regardless of primitivity.",
+      "definitions": "Primitivity concerns the common divisor of the three sides. The perimeter predicate places conditions only on positivity and the two equations.",
+      "dependencies": "The frozen predicate is defined directly by elementary arithmetic on naturals and has no coprimality or primitiveness dependency.",
+      "hypotheses": "The source phrase a Pythagorean triple leaves primitiveness unrestricted. The manuscript explicitly admits both possibilities.",
+      "nonvacuity": "The archive gives a primitive triple and its scaled version as the data behind the fixed F(45) witness, illustrating why the stated scope matters.",
+      "quantifiers": "The predicate quantifies over all positive natural side lengths and leaves their common divisor unrestricted.",
+      "scope_and_credit": "The archive discusses a primitive-only variant separately from Huber’s original comment and records the fixed disproof for the unrestricted conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a9c81333e145a7d81b66a146f3cbb31784337a7726ecb360413a5f59d15fcce5",
+  "repository": "lean4human/L4H-20261210-133532-EC31-huber-fibonacci-pythagorean-perimeters",
+  "reviewer_operation": "site-review-T2k9QPWYsINmp2xDJ6qoR73dV0aLKLFOF_tBGE351r4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS definition in the heading and the 3 November 2023 COMMENTS entry together give a single equivalence on Fibonacci values. The five anchored clauses cover the quantified domain, positive Pythagorean perimeter, both implications and the lower bound n at least two, Fibonacci normalization, and the unrestricted triple scope. The parenthetical F(80) check is historical context. The divisibility observation and the archive’s variant and minimality discussion are outside Huber’s proposition.",
+  "source_digest": "cec9de703e5d8dbef8381d4560c511facadf34e97531317551b1d4539dbbc999",
+  "target_id": "proposition"
+}
