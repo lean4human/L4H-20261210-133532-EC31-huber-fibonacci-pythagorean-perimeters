@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133532-EC31-huber-fibonacci-pythagorean-perimeters",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every Fibonacci number $N$, there exist positive integers $a,b,c$ with $a^2+b^2=c^2$ and $a+b+c=N$ if and only if $N=F_{6n}$ for some integer $n\\ge 2$?",
+          "title": "Huber’s conjecture on Fibonacci numbers that are Pythagorean perimeters (OEIS A134492)",
+          "value": "The conjecture proposes a criterion based on Fibonacci indices for deciding which Fibonacci values occur as perimeters of integer right triangles."
+        },
+        "zh": {
+          "statement": "是否对每个斐波那契数 $N$，存在满足 $a^2+b^2=c^2$ 且 $a+b+c=N$ 的正整数 $a,b,c$，当且仅当存在整数 $n\\ge 2$ 使得 $N=F_{6n}$？",
+          "title": "Huber 的斐波那契数与勾股三角形周长猜想（OEIS A134492）",
+          "value": "这项猜想试图通过斐波那契数列的下标，判定哪些斐波那契数可以作为整边直角三角形的周长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Felix Huber"
+        ],
+        "locator": "OEIS A134492, COMMENTS, Felix Huber’s 3 November 2023 conjecture beginning “Conjecture: For n >= 2”. The sequence definition is in the entry heading.",
+        "path": "README.md",
+        "prior_credit": "Felix Huber proposed the equivalence in OEIS A134492. TrureTuring’s fixed Lean theorem D5.S3.Arith.FibonacciPythagoreanPerimeterRefutation.result refutes it using the Fibonacci number at index 45 as a Pythagorean perimeter outside the proposed sequence.",
+        "revision": "93b32a46a7a6992dc636f0cac19c68783af4069f",
+        "sha256": "cec9de703e5d8dbef8381d4560c511facadf34e97531317551b1d4539dbbc999"
+      },
+      "state": "preparing",
+      "target_digest": "a9e43ea8593d4907a518e0b058d3b3e5f9b8848fd637eafa0907c2dbff758be5"
+    }
+  }
 }
