@@ -24,6 +24,30 @@
           "value": "这项猜想试图通过斐波那契数列的下标，判定哪些斐波那契数可以作为整边直角三角形的周长。"
         }
       },
+      "review": {
+        "boundary_cases": "The guard includes Fibonacci values zero and one. Zero sides are excluded. The A134492 tail excludes n = 0 and n = 1 and begins at the Fibonacci index twelve.",
+        "correspondence": {
+          "conclusion": "A Fibonacci value N is the perimeter of an integer right triangle if and only if N is Fibonacci at index 6n for some natural n at least two.",
+          "correspondence": "The existential k guard identifies the domain, the existential sides define the left side, and the existential n with its bound and value equality defines the right side under the Lean biconditional.",
+          "definitions": "The Fibonacci values use the standard zero-based sequence. The perimeter predicate uses three positive natural sides, the Pythagorean equation and the equation saying their sum is N.",
+          "hypotheses": "N ranges over Fibonacci values. The witness n must be at least two and the triple may have any common divisor. The reported check up to F(80) is historical context.",
+          "reviewer": "site-review-T2k9QPWYsINmp2xDJ6qoR73dV0aLKLFOF_tBGE351r4",
+          "scope": "The review covers Huber’s entire unrestricted equivalence as posed in that one comment. It preserves the original conjecture as the target and credits the later fixed TrureTuring refutation separately.",
+          "source_statement": "The OEIS A134492 heading sets a(n) to Fibonacci at index 6n. Huber’s 3 November 2023 comment asserts exact equality between the tail with n at least two and the Fibonacci values that are sums of Pythagorean triples."
+        },
+        "dependencies": "The frozen target imports Mathlib.Data.Nat.Fib.Basic and uses its natural-number Fibonacci sequence with elementary arithmetic. The later solution cites a separate fixed TrureTuring theorem.",
+        "domains": "N and Fibonacci indices range over the naturals. All three sides are strictly positive naturals. The natural witness n represents exactly the integers at least two.",
+        "evidence": {
+          "audit_sha256": "33d3bd7d48a549a1d403b6d3598a0e46b7b905e899148b5b9e7e608d27338fae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a9c81333e145a7d81b66a146f3cbb31784337a7726ecb360413a5f59d15fcce5"
+        },
+        "nonvacuity": "The OEIS list gives the term 144 at n = 2. The cited disproof supplies a Fibonacci perimeter at index forty-five, so the Fibonacci guard and the perimeter predicate have concrete instances.",
+        "preparer": "site-publication-93b32a46a7a6992dc636f0cac19c68783af4069f",
+        "reviewer": "site-review-T2k9QPWYsINmp2xDJ6qoR73dV0aLKLFOF_tBGE351r4",
+        "source_sha256": "cec9de703e5d8dbef8381d4560c511facadf34e97531317551b1d4539dbbc999",
+        "target_digest": "a9e43ea8593d4907a518e0b058d3b3e5f9b8848fd637eafa0907c2dbff758be5"
+      },
       "source": {
         "authors": [
           "Felix Huber"
@@ -34,7 +58,7 @@
         "revision": "93b32a46a7a6992dc636f0cac19c68783af4069f",
         "sha256": "cec9de703e5d8dbef8381d4560c511facadf34e97531317551b1d4539dbbc999"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a9e43ea8593d4907a518e0b058d3b3e5f9b8848fd637eafa0907c2dbff758be5"
     }
   }
